@@ -1,0 +1,207 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-height) + 40px);
+  background: radial-gradient(circle at 10% 20%, rgba(0, 255, 209, 0.03) 0%, transparent 60%);
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Image Column Styles */
+.imageColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.imageWrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.imageWrapper:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 30px 60px -15px rgba(0, 255, 209, 0.15);
+}
+
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1) brightness(0.9);
+  transition: var(--transition-smooth);
+}
+
+.imageWrapper:hover .portrait {
+  filter: grayscale(100%) contrast(1.2) brightness(0.95);
+}
+
+/* The vertical cyan overlay stripe */
+.cyanStripe {
+  position: absolute;
+  top: 0;
+  left: 42%; /* Positions it vertically down the right eye/face region */
+  width: 14px;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.65;
+  mix-blend-mode: color-dodge; /* Blends nicely with the grayscale portrait */
+  box-shadow: 
+    0 0 15px rgba(var(--accent-rgb), 0.8),
+    0 0 30px rgba(var(--accent-rgb), 0.5),
+    0 0 60px rgba(var(--accent-rgb), 0.2);
+  pointer-events: none;
+  animation: stripeGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes stripeGlow {
+  0% {
+    opacity: 0.55;
+    box-shadow: 
+      0 0 10px rgba(var(--accent-rgb), 0.7),
+      0 0 25px rgba(var(--accent-rgb), 0.4);
+  }
+  100% {
+    opacity: 0.75;
+    box-shadow: 
+      0 0 20px rgba(var(--accent-rgb), 0.9),
+      0 0 45px rgba(var(--accent-rgb), 0.6),
+      0 0 80px rgba(var(--accent-rgb), 0.3);
+  }
+}
+
+/* Content Column Styles */
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.subTitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 600;
+  display: block;
+}
+
+.title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  color: var(--text-secondary);
+  max-width: 500px;
+}
+
+.signatureContainer {
+  margin-bottom: 36px;
+}
+
+.signature {
+  font-family: var(--font-signature);
+  font-size: 3.2rem;
+  color: var(--text-primary);
+  display: inline-block;
+  transform: rotate(-3deg);
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, #fff 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.socials {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.socialLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.2);
+}
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+  .container {
+    gap: 40px;
+  }
+  .title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 20px);
+  }
+  .container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+  .imageColumn {
+    order: 1; /* Match visual order where text is on right or picture is top */
+  }
+  .imageWrapper {
+    max-width: 320px;
+  }
+  .contentColumn {
+    align-items: center;
+    order: 2;
+  }
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .socials {
+    justify-content: center;
+  }
+}
